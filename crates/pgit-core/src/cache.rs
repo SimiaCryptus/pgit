@@ -1,6 +1,9 @@
 use serde::Serialize;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
+
+static STAGING_SEQ: AtomicU64 = AtomicU64::new(0);
 
 use crate::config::PgitConfig;
 use crate::error::{PgitError, Result};
@@ -199,7 +202,8 @@ impl<'a> CacheManager<'a> {
 
     /// Cold-initialize a bare cache atomically via `~/.pgit/tmp/` + `rename(2)`.
     fn cold_init_locked(&self, identity: &RepoIdentity, final_path: &Path) -> Result<()> {
-        let staging_name = format!("init-{}-{}.git", std::process::id(), now_nanos());
+        let seq = STAGING_SEQ.fetch_add(1, Ordering::Relaxed);
+        let staging_name = format!("init-{}-{}-{}.git", std::process::id(), now_nanos(), seq);
         let staging_path = self.cfg.tmp_dir().join(staging_name);
         std::fs::create_dir_all(&staging_path)?;
 

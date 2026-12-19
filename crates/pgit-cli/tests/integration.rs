@@ -2,6 +2,10 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 use tempfile::TempDir;
 
+fn read_normalized(path: impl AsRef<Path>) -> String {
+    std::fs::read_to_string(path).unwrap().replace("\r\n", "\n")
+}
+
 fn pgit_bin() -> PathBuf {
     PathBuf::from(env!("CARGO_BIN_EXE_pgit"))
 }
@@ -128,10 +132,7 @@ fn clone_hardlinks_objects_and_survives_cache_deletion() {
         &["clone", remote_a.to_str().unwrap(), "ws1"],
     );
     let ws1 = work.join("ws1");
-    assert_eq!(
-        std::fs::read_to_string(ws1.join("hello.txt")).unwrap(),
-        "hello world\n"
-    );
+    assert_eq!(read_normalized(ws1.join("hello.txt")), "hello world\n");
 
     // Verify `origin` points to the real remote, NOT ~/.pgit
     let origin = String::from_utf8_lossy(&run_git(&ws1, &["remote", "get-url", "origin"]).stdout)
@@ -150,10 +151,7 @@ fn clone_hardlinks_objects_and_survives_cache_deletion() {
         &["clone", remote_a.to_str().unwrap(), "ws2"],
     );
     let ws2 = work.join("ws2");
-    assert_eq!(
-        std::fs::read_to_string(ws2.join("hello.txt")).unwrap(),
-        "hello world\n"
-    );
+    assert_eq!(read_normalized(ws2.join("hello.txt")), "hello world\n");
 
     // 3. Verify POSIX hardlinks between bare cache object files and ws1/ws2 object files
     #[cfg(unix)]
@@ -288,14 +286,8 @@ fn recursive_diamond_submodules_and_relative_urls() {
     );
 
     let ws1 = work.join("ws1");
-    assert_eq!(
-        std::fs::read_to_string(ws1.join("libs/b/deps/d/d.txt")).unwrap(),
-        "leaf D\n"
-    );
-    assert_eq!(
-        std::fs::read_to_string(ws1.join("libs/c/deps/d/d.txt")).unwrap(),
-        "leaf D\n"
-    );
+    assert_eq!(read_normalized(ws1.join("libs/b/deps/d/d.txt")), "leaf D\n");
+    assert_eq!(read_normalized(ws1.join("libs/c/deps/d/d.txt")), "leaf D\n");
 
     // Standard `.git/modules/` absorbed layout must work with plain `git`
     assert!(ws1.join(".git/modules/libs/b").is_dir());
@@ -320,7 +312,7 @@ fn recursive_diamond_submodules_and_relative_urls() {
         ],
     );
     assert_eq!(
-        std::fs::read_to_string(work.join("ws2/libs/b/deps/d/d.txt")).unwrap(),
+        read_normalized(work.join("ws2/libs/b/deps/d/d.txt")),
         "leaf D\n"
     );
 }
@@ -539,11 +531,8 @@ fn historical_cycle_expands_cleanly_from_single_cache() {
     );
 
     let ws = work.join("ws");
-    assert_eq!(std::fs::read_to_string(ws.join("a.txt")).unwrap(), "A v1\n");
-    assert_eq!(
-        std::fs::read_to_string(ws.join("libs/b/nested/a/a.txt")).unwrap(),
-        "A v0\n"
-    );
+    assert_eq!(read_normalized(ws.join("a.txt")), "A v1\n");
+    assert_eq!(read_normalized(ws.join("libs/b/nested/a/a.txt")), "A v0\n");
 }
 
 #[test]
@@ -620,7 +609,7 @@ fn pull_fetch_submodule_add_and_cache_management() {
 
     // `pgit pull` updates cache and workspace
     assert_pgit_ok(&ws, &pgit_home, &[], &["pull"]);
-    assert_eq!(std::fs::read_to_string(ws.join("v.txt")).unwrap(), "v2\n");
+    assert_eq!(read_normalized(ws.join("v.txt")), "v2\n");
 
     // `pgit submodule add` caches and adds submodule
     assert_pgit_ok(
@@ -634,10 +623,7 @@ fn pull_fetch_submodule_add_and_cache_management() {
             "vendor/lib",
         ],
     );
-    assert_eq!(
-        std::fs::read_to_string(ws.join("vendor/lib/lib.txt")).unwrap(),
-        "lib v1\n"
-    );
+    assert_eq!(read_normalized(ws.join("vendor/lib/lib.txt")), "lib v1\n");
 
     // Transparent passthrough (`pgit status`)
     assert_pgit_ok(&ws, &pgit_home, &[], &["status", "--short"]);

@@ -276,7 +276,6 @@ name = "pgit-core"
 version = "0.1.0"
 dependencies = [
  "hex",
- "libc",
  "serde",
  "sha2",
  "tempfile",
