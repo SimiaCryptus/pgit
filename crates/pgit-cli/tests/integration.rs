@@ -77,6 +77,7 @@ fn create_bare_remote(root: &Path, name: &str, file_name: &str, content: &str) -
     bare
 }
 
+#[cfg(unix)]
 fn find_object_files(objects_dir: &Path) -> Vec<PathBuf> {
     let mut out = Vec::new();
     let Ok(rd) = std::fs::read_dir(objects_dir) else {
