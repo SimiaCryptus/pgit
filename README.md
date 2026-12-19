@@ -14,15 +14,23 @@
 
 ## Install
 
-`pgit` is bundled with the `git-untangle` workspace and installer:
+### Standalone Installer
 
 ```bash
-# From the git-untangle repository root (builds and installs all tools including pgit)
+curl -fsSL https://raw.githubusercontent.com/SimiaCryptus/pgit/main/install.sh | sh
+```
+
+### From Source
+
+```bash
+# Build and install locally into ~/.local/bin
 ./install.sh --local
 
-# Or install only pgit via Cargo
-cargo install --path pgit/crates/pgit-cli
+# Or install via Cargo
+cargo install --path crates/pgit-cli
 ```
+
+`pgit` is also bundled in the [SimiaCryptus/git-tools](https://github.com/SimiaCryptus/git-tools) umbrella suite.
 
 ## Quick Start
 
