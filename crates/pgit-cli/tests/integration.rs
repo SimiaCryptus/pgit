@@ -137,10 +137,10 @@ fn clone_hardlinks_objects_and_survives_cache_deletion() {
     let origin = String::from_utf8_lossy(&run_git(&ws1, &["remote", "get-url", "origin"]).stdout)
         .trim()
         .to_string();
-    assert_eq!(
-        origin,
-        std::fs::canonicalize(&remote_a).unwrap().to_str().unwrap()
+    let expected_origin = pgit_core::identity::strip_windows_verbatim_prefix(
+        std::fs::canonicalize(&remote_a).unwrap(),
     );
+    assert_eq!(origin, expected_origin.to_str().unwrap());
 
     // 2. Second clone with PGIT_OFFLINE=1 succeeds with ZERO network/remote access
     assert_pgit_ok(

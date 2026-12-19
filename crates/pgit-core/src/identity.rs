@@ -137,14 +137,16 @@ pub fn is_relative_url(url: &str) -> bool {
 /// Join a relative URL onto a base repository path using Git's directory semantics:
 /// `../foo.git` steps up out of `/org/super.git` -> `/org/foo.git`.
 fn join_posix_path(base: &str, rel: &str) -> Result<String> {
-    let is_abs = base.starts_with('/');
-    let mut parts: Vec<&str> = base
+    let base_norm = base.replace('\\', "/");
+    let rel_norm = rel.replace('\\', "/");
+    let is_abs = base_norm.starts_with('/');
+    let mut parts: Vec<&str> = base_norm
         .trim_end_matches('/')
         .split('/')
         .filter(|s| !s.is_empty() && *s != ".")
         .collect();
 
-    for seg in rel.split('/') {
+    for seg in rel_norm.split('/') {
         match seg {
             "" | "." => {}
             ".." => {
@@ -179,8 +181,8 @@ pub fn is_scp_locator(s: &str) -> bool {
         return false;
     }
     let before = &s[..colon];
-    // Reject local paths like `./foo:bar` or `/a/b:c`
-    if before.contains('/') || before.starts_with('.') {
+    // Reject local paths like `./foo:bar`, `/a/b:c`, or `\\server\share:x`
+    if before.contains('/') || before.contains('\\') || before.starts_with('.') {
         return false;
     }
     // Reject Windows drive letter like `C:\...`
@@ -355,6 +357,20 @@ fn build_remote_identity(
     })
 }
 
+/// Strip Windows extended-length verbatim path prefixes (`\\?\` / `\\?\UNC\`)
+/// returned by `std::fs::canonicalize()`, which Git's URL parser rejects as an
+/// invalid UNC hostname.
+pub fn strip_windows_verbatim_prefix(path: PathBuf) -> PathBuf {
+    let s = path.to_string_lossy();
+    if let Some(rest) = s.strip_prefix(r"\\?\UNC\") {
+        PathBuf::from(format!(r"\\{rest}"))
+    } else if let Some(rest) = s.strip_prefix(r"\\?\") {
+        PathBuf::from(rest)
+    } else {
+        path
+    }
+}
+
 fn canonicalize_local_path(
     path_str: &str,
     original_url: &str,
@@ -378,9 +394,10 @@ fn canonicalize_local_path(
         std::env::current_dir()?.join(raw_path)
     };
 
-    let canonical_path = std::fs::canonicalize(&abs_path).unwrap_or(abs_path);
+    let canonical_path =
+        strip_windows_verbatim_prefix(std::fs::canonicalize(&abs_path).unwrap_or(abs_path));
     let path_norm = canonical_path.to_string_lossy().to_string();
-    let trimmed = path_norm.trim_end_matches('/');
+    let trimmed = path_norm.trim_end_matches(['/', '\\']);
     let canonical_id = format!("local:{}", trimmed.strip_suffix(".git").unwrap_or(trimmed));
     let id_hash = sha256_hex(&canonical_id);
 
@@ -552,5 +569,21 @@ mod tests {
     fn rejects_path_traversal_in_remote_url() {
         let cfg = test_cfg();
         assert!(canonicalize_url(&cfg, "https://github.com/org/../../etc/passwd", None).is_err());
+    }
+
+    #[test]
+    fn strips_windows_verbatim_prefix_and_resolves_windows_relative_urls() {
+        assert_eq!(
+            strip_windows_verbatim_prefix(PathBuf::from(r"\\?\C:\Users\runner\repo.git")),
+            PathBuf::from(r"C:\Users\runner\repo.git")
+        );
+        assert_eq!(
+            strip_windows_verbatim_prefix(PathBuf::from(r"\\?\UNC\server\share\repo.git")),
+            PathBuf::from(r"\\server\share\repo.git")
+        );
+        assert_eq!(
+            resolve_relative_url(r"C:\Users\runner\remotes\a.git", "../b.git").unwrap(),
+            "C:/Users/runner/remotes/b.git"
+        );
     }
 }
