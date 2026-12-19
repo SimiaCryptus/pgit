@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-cache-and-hardlinks",
+  "title": "Episode 2 — Acquire Once, Materialize via Hardlinks",
+  "projectName": "pgit",
+  "generatedAt": "2026-12-19T19:20:56.590Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 41.64,
+    "cueCount": 4
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Cache-backed cloning and hardlink verification",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "command",
+          "text": "pgit clone <repo-url> work-a"
+        },
+        {
+          "kind": "screenshot",
+          "text": "First pgit clone populates the central cache.",
+          "imageRelPath": "screenshots/01-first-clone.webp",
+          "alt": "First pgit clone populates the central cache."
+        },
+        {
+          "kind": "command",
+          "text": "pgit clone <repo-url> work-b"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Second clone materializes locally from cache.",
+          "imageRelPath": "screenshots/02-second-clone.webp",
+          "alt": "Second clone materializes locally from cache."
+        },
+        {
+          "kind": "command",
+          "text": "pgit cache list"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Single bare repository stored in PGIT_HOME.",
+          "imageRelPath": "screenshots/03-cache-list.webp",
+          "alt": "Single bare repository stored in PGIT_HOME."
+        },
+        {
+          "kind": "command",
+          "text": "git -C work-a remote -v && git -C work-b status -sb"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Standard Git remotes and status work transparently in both checkouts.",
+          "imageRelPath": "screenshots/04-standard-git-layout.webp",
+          "alt": "Standard Git remotes and status work transparently in both checkouts."
+        }
+      ],
+      "durationMs": 41263
+    }
+  ]
+}

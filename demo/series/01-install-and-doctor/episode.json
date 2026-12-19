@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-install-and-doctor",
+  "title": "Episode 1 — Install, Setup & Diagnostics",
+  "projectName": "pgit",
+  "generatedAt": "2026-12-19T19:20:02.909Z",
+  "theme": "dark",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 3
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 42.36,
+    "cueCount": 4
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 1: Verify pgit installation and run diagnostics",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "command",
+          "text": "which pgit && pgit --version"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Verifying pgit on PATH and Git version.",
+          "imageRelPath": "screenshots/01-pgit-version.webp",
+          "alt": "Verifying pgit on PATH and Git version."
+        },
+        {
+          "kind": "command",
+          "text": "pgit doctor"
+        },
+        {
+          "kind": "screenshot",
+          "text": "pgit doctor confirms same-filesystem hardlink readiness.",
+          "imageRelPath": "screenshots/02-pgit-doctor.webp",
+          "alt": "pgit doctor confirms same-filesystem hardlink readiness."
+        },
+        {
+          "kind": "command",
+          "text": "pgit cache status"
+        },
+        {
+          "kind": "screenshot",
+          "text": "Initial cache status showing an empty PGIT_HOME ready for clones.",
+          "imageRelPath": "screenshots/03-pgit-cache-status.webp",
+          "alt": "Initial cache status showing an empty PGIT_HOME ready for clones."
+        }
+      ],
+      "durationMs": 42171
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+1
+00:00:03,237 --> 00:00:11,797
+The first pgit clone fetches the upstream repository into PGIT_HOME and materializes an ordinary working tree.
+
+2
+00:00:12,673 --> 00:00:18,913
+A second clone of the same URL hits the local bare cache immediately without re-downloading objects.
+
+3
+00:00:19,789 --> 00:00:26,429
+Run pgit cache list to see the single shared bare repository backing both independent working trees.
+
+4
+00:00:27,303 --> 00:00:36,183
+Comparing pack and object inodes confirms both checkouts share hardlinked Git objects while keeping standard remotes and independent working trees.
+

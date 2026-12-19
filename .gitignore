@@ -2,3 +2,8 @@
 **/*.rs.bk
 *.pdb
 .DS_Store
+e2e/node_modules/
+e2e/.tts-cache/
+e2e/test-results/
+*.web*
+*.mp*

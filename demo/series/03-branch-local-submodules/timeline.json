@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-branch-local-submodules",
+  "title": "Episode 3 — Branch-Local Submodules & Cache Hygiene",
+  "projectName": "pgit",
+  "generatedAt": "2026-12-19T19:21:47.506Z",
+  "clockOriginEpochMs": 1797708064101,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 38280,
+    "rawVideoDurationMs": 37760
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 375,
+      "endMs": 2844,
+      "durationMs": 2469,
+      "label": "Branch-Local Submodules & GC"
+    },
+    "gameplay": {
+      "startMs": 2844,
+      "endMs": 34060,
+      "durationMs": 31216,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 34060,
+      "endMs": 37924,
+      "durationMs": 3864,
+      "label": "Explore pgit · Persistent Git Cache"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: Recursive submodule cloning, branch switching, and cache gc",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 38200,
+        "durationMs": 38256
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Branch-Local Submodules & GC",
+      "startMs": 375,
+      "endMs": 2844,
+      "box": {
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Branch-Local Submodules & GC",
+        "subtitle": "Auto-reconcile submodules on branch switch and maintain the central cache safely.",
+        "commands": [
+          "pgit clone --recurse-submodules",
+          "pgit switch",
+          "pgit cache gc --all"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2469
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3454,
+      "endMs": 11694,
+      "durationMs": 8240,
+      "data": {
+        "cueIndex": 1,
+        "text": "Clone a superproject recursively with pgit. Both the superproject and its submodules are acquired into the central cache.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "submodule-clone",
+      "startMs": 12150,
+      "endMs": 12570,
+      "data": {
+        "slug": "submodule-clone",
+        "narrative": "Superproject cloned with libs/alpha initialized.",
+        "imageRelPath": "screenshots/01-submodule-clone.webp",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 420
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12570,
+      "endMs": 22410,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 2,
+        "text": "Switch to feature-beta. pgit automatically reconciles branch-local submodules from the cache so libs/beta appears immediately.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "marker",
+      "label": "branch-switched",
+      "startMs": 22867,
+      "endMs": 22867,
+      "id": 5,
+      "durationMs": 0
+    },
+    {
+      "kind": "screenshot",
+      "label": "branch-switch-submodules",
+      "startMs": 22873,
+      "endMs": 23296,
+      "data": {
+        "slug": "branch-switch-submodules",
+        "narrative": "pgit switch reconciles branch-local submodules automatically.",
+        "imageRelPath": "screenshots/02-branch-switch-submodules.webp",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 423
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23297,
+      "endMs": 33137,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 3,
+        "text": "Run pgit cache gc --all and pgit cache status to keep the central bare store compact and inspect total cached repositories.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "screenshot",
+      "label": "cache-gc-status",
+      "startMs": 33593,
+      "endMs": 34058,
+      "data": {
+        "slug": "cache-gc-status",
+        "narrative": "Safe lock-protected garbage collection and cache summary.",
+        "imageRelPath": "screenshots/03-cache-gc-status.webp",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 465
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore pgit · Persistent Git Cache",
+      "startMs": 34060,
+      "endMs": 37924,
+      "box": {
+        "x": 168.4,
+        "y": 234.1,
+        "width": 1103.2,
+        "height": 567.8,
+        "normX": 0.1169,
+        "normY": 0.2341,
+        "normWidth": 0.7661,
+        "normHeight": 0.5678
+      },
+      "data": {
+        "heading": "Explore pgit · Persistent Git Cache",
+        "repoUrl": "https://github.com/SimiaCryptus/pgit",
+        "installCmd": "curl -fsSL https://raw.githubusercontent.com/SimiaCryptus/pgit/main/install.sh | sh",
+        "theme": "system",
+        "qrBox": {
+          "x": 945.6,
+          "y": 377.6,
+          "width": 254.1,
+          "height": 280.7,
+          "normX": 0.6566,
+          "normY": 0.3776,
+          "normWidth": 0.1765,
+          "normHeight": 0.2807
+        }
+      },
+      "id": 9,
+      "durationMs": 3864
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+1
+00:00:03,115 --> 00:00:12,475
+pgit wraps standard Git with a central bare-repository cache so you acquire remotes once and materialize working trees via zero-copy hardlinks.
+
+2
+00:00:12,930 --> 00:00:19,170
+After installing pgit onto your PATH, verify it is available and check the underlying Git version.
+
+3
+00:00:20,058 --> 00:00:28,938
+Run pgit doctor to verify Git compatibility, your PGIT_HOME cache root, and same-filesystem hardlink support.
+
+4
+00:00:29,803 --> 00:00:37,003
+Check pgit cache status to inspect repository count, disk usage, and hardlink readiness before your first clone.
+

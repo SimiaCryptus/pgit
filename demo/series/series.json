@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "projectName": "pgit",
+  "generatedAt": "2026-12-19T19:21:47.733Z",
+  "episodes": [
+    {
+      "slug": "01-install-and-doctor",
+      "title": "Episode 1 — Install, Setup & Diagnostics",
+      "duration": "42.4s",
+      "durationSec": 42.36,
+      "provider": "elevenlabs",
+      "cueCount": 4,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-cache-and-hardlinks",
+      "title": "Episode 2 — Acquire Once, Materialize via Hardlinks",
+      "duration": "41.6s",
+      "durationSec": 41.64,
+      "provider": "elevenlabs",
+      "cueCount": 4,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-branch-local-submodules",
+      "title": "Episode 3 — Branch-Local Submodules & Cache Hygiene",
+      "duration": "38.3s",
+      "durationSec": 38.28,
+      "provider": "elevenlabs",
+      "cueCount": 3,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

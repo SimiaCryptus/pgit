@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-cache-and-hardlinks",
+  "title": "Episode 2 — Acquire Once, Materialize via Hardlinks",
+  "projectName": "pgit",
+  "generatedAt": "2026-12-19T19:20:56.589Z",
+  "clockOriginEpochMs": 1797708010817,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 41640,
+    "rawVideoDurationMs": 41120
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 163,
+      "endMs": 2631,
+      "durationMs": 2468,
+      "label": "Acquire Once, Hardlink Everywhere"
+    },
+    "gameplay": {
+      "startMs": 2631,
+      "endMs": 37068,
+      "durationMs": 34437,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 37068,
+      "endMs": 40931,
+      "durationMs": 3863,
+      "label": "Explore pgit · Persistent Git Cache"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Cache-backed cloning and hardlink verification",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 41196,
+        "durationMs": 41263
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Acquire Once, Hardlink Everywhere",
+      "startMs": 163,
+      "endMs": 2631,
+      "box": {
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Acquire Once, Hardlink Everywhere",
+        "subtitle": "Clone into the central bare cache and materialize independent working trees with shared object inodes.",
+        "commands": [
+          "pgit clone",
+          "pgit cache list",
+          "git remote -v"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2468
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3237,
+      "endMs": 11797,
+      "durationMs": 8560,
+      "data": {
+        "cueIndex": 1,
+        "text": "The first pgit clone fetches the upstream repository into PGIT_HOME and materializes an ordinary working tree.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "first-clone",
+      "startMs": 12256,
+      "endMs": 12673,
+      "data": {
+        "slug": "first-clone",
+        "narrative": "First pgit clone populates the central cache.",
+        "imageRelPath": "screenshots/01-first-clone.webp",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 417
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12673,
+      "endMs": 18913,
+      "durationMs": 6240,
+      "data": {
+        "cueIndex": 2,
+        "text": "A second clone of the same URL hits the local bare cache immediately without re-downloading objects.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "marker",
+      "label": "second-clone",
+      "startMs": 19366,
+      "endMs": 19366,
+      "id": 5,
+      "durationMs": 0
+    },
+    {
+      "kind": "screenshot",
+      "label": "second-clone",
+      "startMs": 19369,
+      "endMs": 19789,
+      "data": {
+        "slug": "second-clone",
+        "narrative": "Second clone materializes locally from cache.",
+        "imageRelPath": "screenshots/02-second-clone.webp",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 420
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 19789,
+      "endMs": 26429,
+      "durationMs": 6640,
+      "data": {
+        "cueIndex": 3,
+        "text": "Run pgit cache list to see the single shared bare repository backing both independent working trees.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "screenshot",
+      "label": "cache-list",
+      "startMs": 26886,
+      "endMs": 27303,
+      "data": {
+        "slug": "cache-list",
+        "narrative": "Single bare repository stored in PGIT_HOME.",
+        "imageRelPath": "screenshots/03-cache-list.webp",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 417
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 27303,
+      "endMs": 36183,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 4,
+        "text": "Comparing pack and object inodes confirms both checkouts share hardlinked Git objects while keeping standard remotes and independent working trees.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "screenshot",
+      "label": "standard-git-layout",
+      "startMs": 36641,
+      "endMs": 37065,
+      "data": {
+        "slug": "standard-git-layout",
+        "narrative": "Standard Git remotes and status work transparently in both checkouts.",
+        "imageRelPath": "screenshots/04-standard-git-layout.webp",
+        "index": 4
+      },
+      "id": 10,
+      "durationMs": 424
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore pgit · Persistent Git Cache",
+      "startMs": 37068,
+      "endMs": 40931,
+      "box": {
+        "x": 168.4,
+        "y": 234.1,
+        "width": 1103.2,
+        "height": 567.8,
+        "normX": 0.1169,
+        "normY": 0.2341,
+        "normWidth": 0.7661,
+        "normHeight": 0.5678
+      },
+      "data": {
+        "heading": "Explore pgit · Persistent Git Cache",
+        "repoUrl": "https://github.com/SimiaCryptus/pgit",
+        "installCmd": "curl -fsSL https://raw.githubusercontent.com/SimiaCryptus/pgit/main/install.sh | sh",
+        "theme": "system",
+        "qrBox": {
+          "x": 945.6,
+          "y": 377.6,
+          "width": 254.1,
+          "height": 280.7,
+          "normX": 0.6566,
+          "normY": 0.3776,
+          "normWidth": 0.1765,
+          "normHeight": 0.2807
+        }
+      },
+      "id": 11,
+      "durationMs": 3863
+    }
+  ]
+}
