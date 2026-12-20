@@ -17,7 +17,7 @@
 1. **Acquire Once**: Once `pgit` has acquired a repository, encountering it again—in another workspace, on another branch, or nested arbitrarily deep in a submodule graph—never requires another network clone.
 2. **Boring Git Materializations**: Every materialized repository (and every materialized submodule) is a 100% standard Git repository using standard `.git/modules/<name>` layout. IDEs, build tools, hooks, `git-lfs`, and plain `git` commands work without knowing `pgit` exists.
 3. **Disposable Cache Invariant**: Deleting `~/.pgit` makes subsequent acquisitions slower, **never** breaks or corrupts any existing working tree. For this reason, `pgit` uses standard local clones (object hardlinks) and **never** uses `--shared` / `objects/info/alternates` as its correctness foundation.
-4. **Preserve Git Semantics**: `pgit` replaces *where acquisition comes from*, not *what `.gitmodules`, gitlinks, or Git commands mean*.
+4. **Preserve Git Semantics**: `pgit` replaces _where acquisition comes from_, not _what `.gitmodules`, gitlinks, or Git commands mean_.
 5. **Conservative Working-Tree Safety**: Cached object data is treated as disposable/immutable; dirty or unpushed working trees in materialized submodules are treated as user data and are never silently destroyed.
 6. **Zero External Database**: State is derived from Git itself plus minimal per-repo `[pgit]` config entries inside each bare cache and lockfiles under `~/.pgit/locks/`.
 
@@ -87,6 +87,7 @@ pgit/
 ### Cache Root Resolution (`PGIT_HOME`)
 
 Resolved in priority order:
+
 1. `PGIT_HOME` environment variable
 2. `git config --global pgit.home`
 3. `$HOME/.pgit`
@@ -146,6 +147,7 @@ When `pgit` initializes a bare cache repository, it writes the following into `<
 ```
 
 **Why these settings are critical:**
+
 - **`gc.auto = 0`, `gc.autoDetach = false`, `maintenance.auto = false`**: Prevents Git from spawning a detached background `git gc` after `git fetch` returns and releases `pgit`'s exclusive lock—eliminating the known race where concurrent `git clone <local-cache>` fails against a live `git repack`. Maintenance runs explicitly under an exclusive lock via `pgit cache gc`.
 - **Clean branch/tag refspecs (`+refs/heads/*:refs/heads/*`, `+refs/tags/*:refs/tags/*`)**: Avoids `refs/remotes/*` pollution (so local `git clone <cache> <dest>` produces standard `refs/remotes/origin/*` and `refs/tags/*`), avoids pulling massive forge-internal namespaces like `refs/pull/*` by default, and handles upstream force-pushes cleanly via `+`.
 - **Metadata in `[pgit]`**: Self-contained, human-readable, backed up with the repo, and requires no external SQLite/JSON index.
@@ -155,7 +157,8 @@ When `pgit` initializes a bare cache repository, it writes the following into `<
 ## 4. Repository Identity & URL Canonicalization
 
 Repository identity is the most subtle correctness boundary. `pgit` strictly separates:
-- **Canonical Identity (`CanonicalId`)**: Determines *which bare cache directory* is used.
+
+- **Canonical Identity (`CanonicalId`)**: Determines _which bare cache directory_ is used.
 - **Fetch Locator (`FetchUrl`)**: The exact transport URL (scheme, username, port, credentials) used to contact the remote when a network fetch is actually required.
 
 ### Canonicalization Pipeline
@@ -196,6 +199,7 @@ Given a raw URL string `raw_url` (and optional `superproject_dir` when resolving
 ### Protocol-Preserving Fetches
 
 Because `FetchUrl` is kept distinct from `CanonicalId`, if a repo was originally cached via HTTPS and a second invocation requests it via SSH (or vice versa):
+
 - **Cache hit (already fresh / commit present)**: Zero network traffic; materializes locally and sets the working tree's `origin` to the caller's requested `FetchUrl`.
 - **Cache refresh needed**: Runs `git -C <cache> fetch <caller-fetch-url> ...` directly using the caller's transport and credentials, rather than forcing the previously recorded URL's protocol.
 
@@ -209,14 +213,14 @@ Multiple agents or parallel submodule jobs (`-j N`) frequently hit the same repo
 
 Every cache entry is guarded by `~/.pgit/locks/<sha256(canonical_id)>.lock`:
 
-| Operation | Lock Mode | Concurrency Behavior |
-|---|---|---|
-| Local materialization (`git clone <cache> <dest>`) | **Shared (`LOCK_SH`)** | Unlimited parallel clones of the same repo simultaneously |
-| Local object fetch into existing submodule | **Shared (`LOCK_SH`)** | Unlimited parallel reads |
-| Cold cache initialization | **Exclusive (`LOCK_EX`)** | Serialized; waiters see populated cache on acquire |
-| Cache remote fetch (`git fetch`) | **Exclusive (`LOCK_EX`)** | Blocks concurrent local clones during pack/ref writes |
-| Cache GC / repack (`pgit cache gc`) | **Exclusive (`LOCK_EX`)** | Safe repack without racing any clone |
-| Cache removal (`pgit cache rm`) | **Exclusive (`LOCK_EX`)** | Never deletes a cache while a clone is reading it |
+| Operation                                          | Lock Mode                 | Concurrency Behavior                                      |
+| -------------------------------------------------- | ------------------------- | --------------------------------------------------------- |
+| Local materialization (`git clone <cache> <dest>`) | **Shared (`LOCK_SH`)**    | Unlimited parallel clones of the same repo simultaneously |
+| Local object fetch into existing submodule         | **Shared (`LOCK_SH`)**    | Unlimited parallel reads                                  |
+| Cold cache initialization                          | **Exclusive (`LOCK_EX`)** | Serialized; waiters see populated cache on acquire        |
+| Cache remote fetch (`git fetch`)                   | **Exclusive (`LOCK_EX`)** | Blocks concurrent local clones during pack/ref writes     |
+| Cache GC / repack (`pgit cache gc`)                | **Exclusive (`LOCK_EX`)** | Safe repack without racing any clone                      |
+| Cache removal (`pgit cache rm`)                    | **Exclusive (`LOCK_EX`)** | Never deletes a cache while a clone is reading it         |
 
 ### Atomic Cold Initialization (Temp-Dir + Rename)
 
@@ -266,8 +270,9 @@ When the user runs `pgit clone [flags...] <url> [<dest>]`:
 `pgit` preserves Git's exact `.git/modules/<name>` absorbed layout so every materialized submodule is indistinguishable from one created by `git submodule update --init`.
 
 #### Why Not Just `git submodule update --reference <cache>`?
+
 - `git submodule update --reference` configures `.git/objects/info/alternates` (violating our Disposable Cache Invariant unless `--dissociate` is also passed, which copies instead of hardlinking).
-- Passing `--reference` with `--recursive` passes the *same* single reference path to every nested submodule, which does not work across distinct submodule repositories.
+- Passing `--reference` with `--recursive` passes the _same_ single reference path to every nested submodule, which does not work across distinct submodule repositories.
 - Driving per-submodule materialization directly lets `pgit` use per-repo bare caches, POSIX hardlinks, exact-OID zero-network checks, and parallel `-j` execution while still producing the standard `.git/modules/<name>` layout.
 
 #### Materialization Algorithm (`materialize_submodules(superproject, opts)`)
@@ -325,6 +330,7 @@ One of `pgit`'s highest-value payoffs is fast, safe switching between branches w
 ### Dirty Submodule Definition (`dirty.rs`)
 
 A materialized submodule at `<path>` is classified as **dirty** if any of the following hold:
+
 1. **Working-tree or index modifications**: `git -C <path> status --porcelain=v1` has any modified, staged, deleted, or unmerged tracked files.
 2. **Untracked non-ignored files**: `git -C <path> status --porcelain=v1 --untracked-files=normal` reports `??` entries (conservative default; configurable via `pgit.ignoreUntrackedOnSwitch = false`).
 3. **Unpushed / uncached local commits**: `HEAD` OID differs from the superproject's recorded gitlink OID **and** is not present in the bare cache (`git -C <cache> cat-file -e <head_oid>^{commit}` fails).
@@ -337,7 +343,7 @@ When switching from revision `R1` to `R2` causes a submodule `S` present in `R1`
 - **If `S` is clean**:
   - Remove `S`'s working tree directory cleanly. Keep `<superproject>/.git/modules/<name>` intact (standard Git behavior) so switching back to `R1` rematerializes `S` immediately without even re-cloning.
 - **If `S` is dirty** (and `--force` was not passed):
-  - `abort` (**default**): Detect dirty disappearing submodules *before* running `git checkout`/`switch` (by comparing current gitlinks against `git ls-tree -r <target-rev>`). Abort with a clear diagnostic listing the dirty submodule paths and suggesting commit/stash, `--force`, or `park`.
+  - `abort` (**default**): Detect dirty disappearing submodules _before_ running `git checkout`/`switch` (by comparing current gitlinks against `git ls-tree -r <target-rev>`). Abort with a clear diagnostic listing the dirty submodule paths and suggesting commit/stash, `--force`, or `park`.
   - `leave`: Allow the superproject switch and leave the dirty submodule directory untouched on disk (it appears as untracked in the superproject, preserving all user work).
   - `park`: Move the dirty working tree to `~/.pgit/parked/<superproject-hash>/<branch>/<path>` with a small metadata file, proceed with the switch, and print the parked location (with `pgit cache unpark` / automatic hint on return).
 
@@ -360,18 +366,18 @@ For `pgit checkout <target>` / `pgit switch <target>` (enabled **by default** vi
 
 ### Git Commands
 
-| Git Command | Mode | What `pgit` Changes | What Passes Through to `git` |
-|---|---|---|---|
-| `clone` | **Intercepted** | Acquires/refreshes bare cache; clones locally under `LOCK_SH`; restores real `origin` URL; drives `--recurse-submodules` via cache | All non-recursive clone flags (`-b`, `-n`, `--depth`, `--filter`, `-o`, `--bare`, etc.) |
-| `submodule update` | **Intercepted** | Drives `--init`, `--recursive`, `--remote`, `-j` through bare cache + local clone into `.git/modules/<name>` + cycle guard | Respects `.gitmodules` & `.git/config` (`update`, `branch`, `ignore`, `active`) |
-| `submodule init` | **Intercepted (light)** | Resolves URLs identically to Git; writes `submodule.<name>.url` & `active` in `.git/config`; optionally warms cache metadata | Standard `.git/config` semantics |
-| `submodule add` | **Intercepted** | Acquires bare cache for target URL; clones locally into `<path>`; absorbs gitdir into `.git/modules/<name>`; updates `.gitmodules` & index | `-b`, `-f`, `--name`, `--depth` |
-| `submodule sync` / `deinit` / `status` / `foreach` / `absorbgitdirs` / `summary` | **Passthrough** | None (materializations are standard Git submodules) | Direct `exec` to `git` |
-| `fetch` | **Intercepted** | For named/default remote (when not `--all`/exotic refspec): updates bare cache under `LOCK_EX`, then fetches locally from cache into working tree under `LOCK_SH`; handles `--recurse-submodules` via cache | Complex refspecs, custom URLs, `--unshallow`, etc. fall back cleanly to `git` |
-| `pull` | **Intercepted** | Runs cache-backed `fetch` first, then delegates merge/rebase to native `git`; reconciles submodules if `--recurse-submodules` or `submodule.recurse=true` | All merge/rebase/ff flags |
-| `checkout` / `switch` | **Intercepted (default on; opt-out)** | Enabled by default (`pgit.autoReconcileSubmodules=true`): pre-checks dirty submodules, runs native switch, reconciles branch-local submodules from cache; disable with `--no-recurse-submodules` or `pgit.autoReconcileSubmodules=false` | Plain file checkouts (`git checkout -- file.rs`) and opt-out switches pass straight through |
-| `worktree add` | **Passthrough (v1) / Intercepted (optional)** | v1: passthrough; optional enhancement: materialize submodules from cache in new worktree | Direct `exec` to `git` |
-| Everything else (`status`, `add`, `diff`, `log`, `blame`, `commit`, `push`, `rebase`, `merge`, `stash`, `tag`, `branch`, `rev-parse`, ...) | **Zero-overhead Passthrough** | None (`execvp("git", args)` on Unix: preserves TTY, colors, pager, signals, exit code) | 100% native `git` |
+| Git Command                                                                                                                                | Mode                                          | What `pgit` Changes                                                                                                                                                                                                                      | What Passes Through to `git`                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `clone`                                                                                                                                    | **Intercepted**                               | Acquires/refreshes bare cache; clones locally under `LOCK_SH`; restores real `origin` URL; drives `--recurse-submodules` via cache                                                                                                       | All non-recursive clone flags (`-b`, `-n`, `--depth`, `--filter`, `-o`, `--bare`, etc.)     |
+| `submodule update`                                                                                                                         | **Intercepted**                               | Drives `--init`, `--recursive`, `--remote`, `-j` through bare cache + local clone into `.git/modules/<name>` + cycle guard                                                                                                               | Respects `.gitmodules` & `.git/config` (`update`, `branch`, `ignore`, `active`)             |
+| `submodule init`                                                                                                                           | **Intercepted (light)**                       | Resolves URLs identically to Git; writes `submodule.<name>.url` & `active` in `.git/config`; optionally warms cache metadata                                                                                                             | Standard `.git/config` semantics                                                            |
+| `submodule add`                                                                                                                            | **Intercepted**                               | Acquires bare cache for target URL; clones locally into `<path>`; absorbs gitdir into `.git/modules/<name>`; updates `.gitmodules` & index                                                                                               | `-b`, `-f`, `--name`, `--depth`                                                             |
+| `submodule sync` / `deinit` / `status` / `foreach` / `absorbgitdirs` / `summary`                                                           | **Passthrough**                               | None (materializations are standard Git submodules)                                                                                                                                                                                      | Direct `exec` to `git`                                                                      |
+| `fetch`                                                                                                                                    | **Intercepted**                               | For named/default remote (when not `--all`/exotic refspec): updates bare cache under `LOCK_EX`, then fetches locally from cache into working tree under `LOCK_SH`; handles `--recurse-submodules` via cache                              | Complex refspecs, custom URLs, `--unshallow`, etc. fall back cleanly to `git`               |
+| `pull`                                                                                                                                     | **Intercepted**                               | Runs cache-backed `fetch` first, then delegates merge/rebase to native `git`; reconciles submodules if `--recurse-submodules` or `submodule.recurse=true`                                                                                | All merge/rebase/ff flags                                                                   |
+| `checkout` / `switch`                                                                                                                      | **Intercepted (default on; opt-out)**         | Enabled by default (`pgit.autoReconcileSubmodules=true`): pre-checks dirty submodules, runs native switch, reconciles branch-local submodules from cache; disable with `--no-recurse-submodules` or `pgit.autoReconcileSubmodules=false` | Plain file checkouts (`git checkout -- file.rs`) and opt-out switches pass straight through |
+| `worktree add`                                                                                                                             | **Passthrough (v1) / Intercepted (optional)** | v1: passthrough; optional enhancement: materialize submodules from cache in new worktree                                                                                                                                                 | Direct `exec` to `git`                                                                      |
+| Everything else (`status`, `add`, `diff`, `log`, `blame`, `commit`, `push`, `rebase`, `merge`, `stash`, `tag`, `branch`, `rev-parse`, ...) | **Zero-overhead Passthrough**                 | None (`execvp("git", args)` on Unix: preserves TTY, colors, pager, signals, exit code)                                                                                                                                                   | 100% native `git`                                                                           |
 
 ### `pgit`-Native Management Commands
 
@@ -418,34 +424,40 @@ Namespaced under `pgit cache` and `pgit doctor` so they never collide with Git s
 ## 10. Phased Implementation Roadmap
 
 ### Phase 1: Workspace Bootstrap, Git Runner & Transparent Passthrough
+
 - Initialize `pgit/` Cargo workspace (`pgit-core`, `pgit-cli`) and `install.sh`.
 - Implement `git.rs`: structured subprocess runner with `PGIT_TRACE`, stdin/stdout/stderr inheritance, captured plumbing output, and Unix `execvp` zero-overhead passthrough.
 - Implement `dispatch.rs`: parse global Git flags (`-C`, `-c`, `--git-dir`, etc.) and route unknown/non-acquisition commands directly to `git`.
 - Verify `pgit status`, `pgit log`, `pgit diff`, `pgit --version` behave identically to `git`.
 
 ### Phase 2: Identity, Locking & Bare Cache Manager
+
 - Implement `identity.rs`: locator parser (HTTPS, SSH, SCP, `git://`, `file://`, local path), relative URL resolver, `insteadOf` integration, credential stripping, and collision-safe path mapping.
 - Implement `lock.rs`: POSIX `flock(2)` shared/exclusive lock manager under `~/.pgit/locks/`.
 - Implement `cache.rs`: atomic `tmp/` + `rename(2)` bare repo initialization, `gc.auto=0` invariants, `[pgit]` metadata, `fetch` with TTL & `--offline`, and on-demand single-OID fetch.
 - Implement `pgit cache list|path|fetch|gc|rm|prune|status` and `pgit doctor`.
 
 ### Phase 3: Top-Level `clone`, `fetch` & `pull` Interception
+
 - Implement `materialize.rs`: local clone under `LOCK_SH`, `st_dev` hardlink check, remote URL restoration, and flag forwarding.
 - Wire `pgit clone` (non-recursive first), `pgit fetch`, and `pgit pull`.
 - Verify hardlinked packfile inodes (`st_ino` match) and Disposable Cache Invariant (delete `~/.pgit` → working tree passes `git fsck` and `git fetch`).
 
 ### Phase 4: Submodule Materialization Engine
+
 - Implement `submodule.rs`: `.gitmodules` + `.git/config` + `160000` gitlink parser (handling `name != path`, relative URLs, `update` modes, `active` rules).
 - Implement cache-backed materialization into standard `.git/modules/<name>` + `git submodule absorbgitdirs`.
 - Wire `pgit clone --recurse-submodules`, `pgit submodule init`, `pgit submodule update [--init] [--recursive] [--remote] [-j N]`, and `pgit submodule add`.
 - Add exact-cycle detection (`(CanonicalId, CommitOid)` ancestor stack) and `--max-depth` guard.
 
 ### Phase 5: Branch-Local Submodule Reconciliation & Dirty Policy
+
 - Implement `dirty.rs`: recursive dirty/untracked/unpushed commit detector.
 - Implement `branch_sync.rs`: pre-switch gitlink diff, `abort` / `leave` / `park` policy enforcement, clean disappearing-submodule cleanup, and cache-backed materialization of appearing/updated submodules.
 - Wire `pgit checkout` and `pgit switch` (and `pgit pull --recurse-submodules`).
 
 ### Phase 6: Hardening, Concurrency Stress Tests & Documentation
+
 - Concurrency stress tests (parallel agents hitting cold caches, concurrent fetch + clone + gc).
 - Cross-filesystem fallback verification and clear user diagnostics.
 - Benchmark suite comparing `git clone --recursive` / branch switching vs `pgit` on multi-level submodule graphs.

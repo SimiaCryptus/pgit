@@ -65,11 +65,7 @@
         "badge": "Episode 3",
         "title": "Branch-Local Submodules & GC",
         "subtitle": "Auto-reconcile submodules on branch switch and maintain the central cache safely.",
-        "commands": [
-          "pgit clone --recurse-submodules",
-          "pgit switch",
-          "pgit cache gc --all"
-        ],
+        "commands": ["pgit clone --recurse-submodules", "pgit switch", "pgit cache gc --all"],
         "theme": "system"
       },
       "id": 1,

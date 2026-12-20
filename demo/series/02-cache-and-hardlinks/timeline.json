@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Acquire Once, Hardlink Everywhere",
         "subtitle": "Clone into the central bare cache and materialize independent working trees with shared object inodes.",
-        "commands": [
-          "pgit clone",
-          "pgit cache list",
-          "git remote -v"
-        ],
+        "commands": ["pgit clone", "pgit cache list", "git remote -v"],
         "theme": "system"
       },
       "id": 1,

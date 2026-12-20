@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "Install, Setup & Diagnostics",
         "subtitle": "Verify pgit on PATH, inspect PGIT_HOME, and confirm same-volume hardlink support.",
-        "commands": [
-          "which pgit",
-          "pgit doctor",
-          "pgit cache status"
-        ],
+        "commands": ["which pgit", "pgit doctor", "pgit cache status"],
         "theme": "system"
       },
       "id": 1,

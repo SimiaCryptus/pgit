@@ -75,15 +75,15 @@ pgit doctor [--json]                # Check git version, hardlink FS, and invari
 
 ### Environment Variables
 
-| Variable | Default | Description |
-|---|---|---|
-| `PGIT_HOME` | `~/.pgit` | Central cache root directory (place on same filesystem as workspaces for zero-copy hardlinks) |
-| `PGIT_FETCH_TTL` | `0` | Seconds to consider cached refs fresh before re-fetching on `clone`/`fetch`/`pull` |
-| `PGIT_OFFLINE` | `0` | Set to `1` to forbid all network fetches (fail fast on cache miss) |
-| `PGIT_DIRTY_SUBMODULE_POLICY` | `abort` | Policy for dirty disappearing submodules on branch switch: `abort`, `leave`, or `park` |
-| `PGIT_AUTO_RECONCILE` | `true` | Auto-reconcile branch-local submodules on `checkout`/`switch` |
-| `PGIT_PASSTHROUGH` | `0` | Set to `1` to bypass `pgit` completely and exec raw `git` |
-| `PGIT_TRACE` | `0` | Set to `1` to trace all intercepted `git` invocations to stderr |
+| Variable                      | Default   | Description                                                                                   |
+| ----------------------------- | --------- | --------------------------------------------------------------------------------------------- |
+| `PGIT_HOME`                   | `~/.pgit` | Central cache root directory (place on same filesystem as workspaces for zero-copy hardlinks) |
+| `PGIT_FETCH_TTL`              | `0`       | Seconds to consider cached refs fresh before re-fetching on `clone`/`fetch`/`pull`            |
+| `PGIT_OFFLINE`                | `0`       | Set to `1` to forbid all network fetches (fail fast on cache miss)                            |
+| `PGIT_DIRTY_SUBMODULE_POLICY` | `abort`   | Policy for dirty disappearing submodules on branch switch: `abort`, `leave`, or `park`        |
+| `PGIT_AUTO_RECONCILE`         | `true`    | Auto-reconcile branch-local submodules on `checkout`/`switch`                                 |
+| `PGIT_PASSTHROUGH`            | `0`       | Set to `1` to bypass `pgit` completely and exec raw `git`                                     |
+| `PGIT_TRACE`                  | `0`       | Set to `1` to trace all intercepted `git` invocations to stderr                               |
 
 ### Git Config & `~/.pgit/config.toml`
 
