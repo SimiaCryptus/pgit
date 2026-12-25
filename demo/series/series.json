@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "pgit",
-  "generatedAt": "2026-12-19T19:21:47.733Z",
+  "generatedAt": "2026-12-25T05:03:56.323Z",
   "episodes": [
     {
       "slug": "01-install-and-doctor",
       "title": "Episode 1 — Install, Setup & Diagnostics",
-      "duration": "42.4s",
-      "durationSec": 42.36,
+      "duration": "42.6s",
+      "durationSec": 42.6,
       "provider": "elevenlabs",
       "cueCount": 4,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-branch-local-submodules",
       "title": "Episode 3 — Branch-Local Submodules & Cache Hygiene",
-      "duration": "38.3s",
-      "durationSec": 38.28,
+      "duration": "38.7s",
+      "durationSec": 38.72,
       "provider": "elevenlabs",
       "cueCount": 3,
       "hasVideo": true,

@@ -3,8 +3,8 @@
   "slug": "01-install-and-doctor",
   "title": "Episode 1 — Install, Setup & Diagnostics",
   "projectName": "pgit",
-  "generatedAt": "2026-12-19T19:20:02.908Z",
-  "clockOriginEpochMs": 1797707956122,
+  "generatedAt": "2026-12-25T05:02:27.910Z",
+  "clockOriginEpochMs": 1798174901357,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 42360,
-    "rawVideoDurationMs": 41840
+    "durationMs": 42600,
+    "rawVideoDurationMs": 42080
   },
   "segments": {
     "introSplash": {
-      "startMs": 114,
-      "endMs": 2639,
-      "durationMs": 2525,
+      "startMs": 130,
+      "endMs": 2660,
+      "durationMs": 2530,
       "label": "Install, Setup & Diagnostics"
     },
     "gameplay": {
-      "startMs": 2639,
-      "endMs": 37944,
-      "durationMs": 35305,
+      "startMs": 2660,
+      "endMs": 38015,
+      "durationMs": 35355,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 37944,
-      "endMs": 41823,
-      "durationMs": 3879,
+      "startMs": 38015,
+      "endMs": 41885,
+      "durationMs": 3870,
       "label": "Explore pgit · Persistent Git Cache"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Verify pgit installation and run diagnostics",
         "status": "passed",
         "startMs": 0,
-        "endMs": 42078,
-        "durationMs": 42171
+        "endMs": 42138,
+        "durationMs": 42233
       }
     ]
   },
@@ -49,33 +49,37 @@
     {
       "kind": "splash_intro",
       "label": "Install, Setup & Diagnostics",
-      "startMs": 114,
-      "endMs": 2639,
+      "startMs": 130,
+      "endMs": 2660,
       "box": {
-        "x": 166.1,
-        "y": 308,
-        "width": 1107.8,
-        "height": 410.2,
-        "normX": 0.1154,
-        "normY": 0.308,
-        "normWidth": 0.7693,
-        "normHeight": 0.4102
+        "x": 168.4,
+        "y": 313.7,
+        "width": 1103.2,
+        "height": 408.5,
+        "normX": 0.1169,
+        "normY": 0.3137,
+        "normWidth": 0.7661,
+        "normHeight": 0.4085
       },
       "data": {
         "badge": "Episode 1",
         "title": "Install, Setup & Diagnostics",
         "subtitle": "Verify pgit on PATH, inspect PGIT_HOME, and confirm same-volume hardlink support.",
-        "commands": ["which pgit", "pgit doctor", "pgit cache status"],
+        "commands": [
+          "which pgit",
+          "pgit doctor",
+          "pgit cache status"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2525
+      "durationMs": 2530
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3115,
-      "endMs": 12475,
+      "startMs": 3132,
+      "endMs": 12492,
       "durationMs": 9360,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12930,
-      "endMs": 19170,
+      "startMs": 12946,
+      "endMs": 19186,
       "durationMs": 6240,
       "data": {
         "cueIndex": 2,
@@ -102,8 +106,8 @@
     {
       "kind": "screenshot",
       "label": "pgit-version",
-      "startMs": 19633,
-      "endMs": 20058,
+      "startMs": 19677,
+      "endMs": 20102,
       "data": {
         "slug": "pgit-version",
         "narrative": "Verifying pgit on PATH and Git version.",
@@ -116,8 +120,8 @@
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 20058,
-      "endMs": 28938,
+      "startMs": 20102,
+      "endMs": 28982,
       "durationMs": 8880,
       "data": {
         "cueIndex": 3,
@@ -130,16 +134,16 @@
     {
       "kind": "marker",
       "label": "pgit-doctor",
-      "startMs": 29393,
-      "endMs": 29393,
+      "startMs": 29436,
+      "endMs": 29436,
       "id": 6,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "pgit-doctor",
-      "startMs": 29396,
-      "endMs": 29802,
+      "startMs": 29440,
+      "endMs": 29893,
       "data": {
         "slug": "pgit-doctor",
         "narrative": "pgit doctor confirms same-filesystem hardlink readiness.",
@@ -147,13 +151,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 406
+      "durationMs": 453
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 29803,
-      "endMs": 37003,
+      "startMs": 29893,
+      "endMs": 37093,
       "durationMs": 7200,
       "data": {
         "cueIndex": 4,
@@ -166,8 +170,8 @@
     {
       "kind": "screenshot",
       "label": "pgit-cache-status",
-      "startMs": 37491,
-      "endMs": 37931,
+      "startMs": 37576,
+      "endMs": 38003,
       "data": {
         "slug": "pgit-cache-status",
         "narrative": "Initial cache status showing an empty PGIT_HOME ready for clones.",
@@ -175,13 +179,13 @@
         "index": 3
       },
       "id": 9,
-      "durationMs": 440
+      "durationMs": 427
     },
     {
       "kind": "splash_outro",
       "label": "Explore pgit · Persistent Git Cache",
-      "startMs": 37944,
-      "endMs": 41823,
+      "startMs": 38015,
+      "endMs": 41885,
       "box": {
         "x": 168.4,
         "y": 234.1,
@@ -209,7 +213,7 @@
         }
       },
       "id": 10,
-      "durationMs": 3879
+      "durationMs": 3870
     }
   ]
 }

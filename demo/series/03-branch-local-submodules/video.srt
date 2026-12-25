@@ -1,12 +1,12 @@
 1
-00:00:03,454 --> 00:00:11,694
+00:00:03,513 --> 00:00:11,753
 Clone a superproject recursively with pgit. Both the superproject and its submodules are acquired into the central cache.
 
 2
-00:00:12,570 --> 00:00:22,410
+00:00:12,616 --> 00:00:22,456
 Switch to feature-beta. pgit automatically reconciles branch-local submodules from the cache so libs/beta appears immediately.
 
 3
-00:00:23,297 --> 00:00:33,137
+00:00:23,343 --> 00:00:33,183
 Run pgit cache gc --all and pgit cache status to keep the central bare store compact and inspect total cached repositories.
 

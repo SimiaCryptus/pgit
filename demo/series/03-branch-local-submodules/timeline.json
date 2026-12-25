@@ -3,8 +3,8 @@
   "slug": "03-branch-local-submodules",
   "title": "Episode 3 — Branch-Local Submodules & Cache Hygiene",
   "projectName": "pgit",
-  "generatedAt": "2026-12-19T19:21:47.506Z",
-  "clockOriginEpochMs": 1797708064101,
+  "generatedAt": "2026-12-25T05:03:56.131Z",
+  "clockOriginEpochMs": 1798174993886,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 38280,
-    "rawVideoDurationMs": 37760
+    "durationMs": 38720,
+    "rawVideoDurationMs": 38200
   },
   "segments": {
     "introSplash": {
-      "startMs": 375,
-      "endMs": 2844,
-      "durationMs": 2469,
+      "startMs": 389,
+      "endMs": 2848,
+      "durationMs": 2459,
       "label": "Branch-Local Submodules & GC"
     },
     "gameplay": {
-      "startMs": 2844,
-      "endMs": 34060,
-      "durationMs": 31216,
+      "startMs": 2848,
+      "endMs": 34104,
+      "durationMs": 31256,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 34060,
-      "endMs": 37924,
-      "durationMs": 3864,
+      "startMs": 34104,
+      "endMs": 37980,
+      "durationMs": 3876,
       "label": "Explore pgit · Persistent Git Cache"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Recursive submodule cloning, branch switching, and cache gc",
         "status": "passed",
         "startMs": 0,
-        "endMs": 38200,
-        "durationMs": 38256
+        "endMs": 38261,
+        "durationMs": 38318
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Branch-Local Submodules & GC",
-      "startMs": 375,
-      "endMs": 2844,
+      "startMs": 389,
+      "endMs": 2848,
       "box": {
         "x": 168.4,
         "y": 313.7,
@@ -65,17 +65,21 @@
         "badge": "Episode 3",
         "title": "Branch-Local Submodules & GC",
         "subtitle": "Auto-reconcile submodules on branch switch and maintain the central cache safely.",
-        "commands": ["pgit clone --recurse-submodules", "pgit switch", "pgit cache gc --all"],
+        "commands": [
+          "pgit clone --recurse-submodules",
+          "pgit switch",
+          "pgit cache gc --all"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2469
+      "durationMs": 2459
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3454,
-      "endMs": 11694,
+      "startMs": 3513,
+      "endMs": 11753,
       "durationMs": 8240,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "submodule-clone",
-      "startMs": 12150,
-      "endMs": 12570,
+      "startMs": 12211,
+      "endMs": 12616,
       "data": {
         "slug": "submodule-clone",
         "narrative": "Superproject cloned with libs/alpha initialized.",
@@ -97,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 420
+      "durationMs": 405
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12570,
-      "endMs": 22410,
+      "startMs": 12616,
+      "endMs": 22456,
       "durationMs": 9840,
       "data": {
         "cueIndex": 2,
@@ -116,16 +120,16 @@
     {
       "kind": "marker",
       "label": "branch-switched",
-      "startMs": 22867,
-      "endMs": 22867,
+      "startMs": 22910,
+      "endMs": 22910,
       "id": 5,
       "durationMs": 0
     },
     {
       "kind": "screenshot",
       "label": "branch-switch-submodules",
-      "startMs": 22873,
-      "endMs": 23296,
+      "startMs": 22915,
+      "endMs": 23343,
       "data": {
         "slug": "branch-switch-submodules",
         "narrative": "pgit switch reconciles branch-local submodules automatically.",
@@ -133,13 +137,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 423
+      "durationMs": 428
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23297,
-      "endMs": 33137,
+      "startMs": 23343,
+      "endMs": 33183,
       "durationMs": 9840,
       "data": {
         "cueIndex": 3,
@@ -152,8 +156,8 @@
     {
       "kind": "screenshot",
       "label": "cache-gc-status",
-      "startMs": 33593,
-      "endMs": 34058,
+      "startMs": 33641,
+      "endMs": 34102,
       "data": {
         "slug": "cache-gc-status",
         "narrative": "Safe lock-protected garbage collection and cache summary.",
@@ -161,13 +165,13 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 465
+      "durationMs": 461
     },
     {
       "kind": "splash_outro",
       "label": "Explore pgit · Persistent Git Cache",
-      "startMs": 34060,
-      "endMs": 37924,
+      "startMs": 34104,
+      "endMs": 37980,
       "box": {
         "x": 168.4,
         "y": 234.1,
@@ -195,7 +199,7 @@
         }
       },
       "id": 9,
-      "durationMs": 3864
+      "durationMs": 3876
     }
   ]
 }

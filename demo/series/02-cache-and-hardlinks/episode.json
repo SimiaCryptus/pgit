@@ -3,7 +3,7 @@
   "slug": "02-cache-and-hardlinks",
   "title": "Episode 2 — Acquire Once, Materialize via Hardlinks",
   "projectName": "pgit",
-  "generatedAt": "2026-12-19T19:20:56.590Z",
+  "generatedAt": "2026-12-25T05:03:13.793Z",
   "theme": "dark",
   "stats": {
     "sectionsTotal": 1,
@@ -68,7 +68,7 @@
           "alt": "Standard Git remotes and status work transparently in both checkouts."
         }
       ],
-      "durationMs": 41263
+      "durationMs": 41271
     }
   ]
 }
